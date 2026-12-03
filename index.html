@@ -49,4 +49,48 @@ const teams=["Динамо (Минск)","Лада","Локомотив","Сев
 document.getElementById("teamGrid").innerHTML=teams.map((t,i)=>`<div class="team"><div class="crest">${i+1}</div><div><b>${t}</b><small>Участник РХЛ</small></div></div>`).join("");
 document.getElementById("standings").innerHTML=teams.map((t,i)=>`<tr><td class="rank">${i+1}</td><td>${t}</td><td class="muted">—</td><td><b>0</b></td></tr>`).join("");
 </script>
-</body></html></body>
+</body></html>
+
+<style>
+
+.match-result {
+
+  background: #142638;
+
+  color: white;
+
+  padding: 22px;
+
+  margin: 20px auto;
+
+  max-width: 650px;
+
+  border-radius: 15px;
+
+  text-align: center;
+
+  font-family: Arial, sans-serif;
+
+}
+
+.match-result h2 {
+
+  margin-top: 0;
+
+}
+
+.match-result .score {
+
+  font-size: 42px;
+
+  font-weight: bold;
+
+  margin: 15px;
+
+}
+
+.match-result .status {
+
+  color: #55df91;
+
+  font-weight: bold;
