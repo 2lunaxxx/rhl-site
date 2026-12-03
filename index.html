@@ -50,3 +50,49 @@ document.getElementById("teamGrid").innerHTML=teams.map((t,i)=>`<div class="team
 document.getElementById("standings").innerHTML=teams.map((t,i)=>`<tr><td class="rank">${i+1}</td><td>${t}</td><td class="muted">—</td><td><b>0</b></td></tr>`).join("");
 </script>
 </body><\script>
+
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Roblox Hockey League</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#07111f;color:#fff;font-family:Arial,sans-serif}
+
+.wrap{width:90%;max-width:1100px;margin:auto}
+
+header{padding:22px 0;background:#0d1b2d;border-bottom:1px solid #263b55}
+
+.logo{font-size:22px;font-weight:bold;color:#58b7ff}
+
+nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px}
+
+nav a{color:#c8d8e9;text-decoration:none}
+
+.hero{padding:75px 0;background:linear-gradient(120deg,#102b4b,#07111f)}
+
+.kicker{color:#58b7ff;font-size:13px;font-weight:bold;letter-spacing:2px}
+
+h1{font-size:clamp(38px,7vw,68px);margin:18px 0}
+
+h1 span{color:#58b7ff}
+
+.hero p{color:#bdcce0;font-size:18px}
+
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+
+.pill{background:#183452;padding:10px 14px;border-radius:20px;font-size:13px}
+
+section{padding:45px 0}
+
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:
