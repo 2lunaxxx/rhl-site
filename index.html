@@ -1,1 +1,310 @@
 
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox Hockey League</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:#080808;
+color:#eee;
+font-family:Arial,sans-serif;
+}
+
+header{
+background:linear-gradient(120deg,#180000,#850000,#160000);
+padding:28px 15px;
+text-align:center;
+border-bottom:3px solid #e00000;
+}
+
+header h1{
+margin:0;
+color:#ff2020;
+font-size:30px;
+text-transform:uppercase;
+letter-spacing:2px;
+}
+
+header p{color:#aaa}
+
+nav{
+background:#111;
+padding:14px;
+text-align:center;
+border-bottom:1px solid #650000;
+}
+
+nav a{
+color:#ff3030;
+text-decoration:none;
+margin:0 12px;
+font-weight:bold;
+}
+
+.container{
+width:92%;
+max-width:1100px;
+margin:25px auto;
+}
+
+.section{
+background:#111;
+border:1px solid #520000;
+border-radius:12px;
+padding:20px;
+margin-bottom:24px;
+box-shadow:0 0 15px #280000;
+}
+
+h2{
+color:#ff2929;
+border-bottom:2px solid #8b0000;
+padding-bottom:10px;
+}
+
+.match{
+text-align:center;
+background:linear-gradient(120deg,#170000,#350000,#100000);
+padding:25px;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+.match h3{
+font-size:23px;
+margin:10px;
+color:#fff;
+}
+
+.status{
+display:inline-block;
+background:#460000;
+color:#ff5555;
+padding:8px 18px;
+border-radius:20px;
+font-weight:bold;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+th{
+background:#650000;
+color:#fff;
+padding:13px 8px;
+}
+
+td{
+padding:13px 8px;
+text-align:center;
+border-bottom:1px solid #333;
+}
+
+tr:nth-child(even){background:#191919}
+tr:nth-child(odd){background:#101010}
+
+.first{
+color:#ff3333;
+font-weight:bold;
+}
+
+.points{
+color:#ff2929;
+font-weight:bold;
+font-size:18px;
+}
+
+.news-item{
+background:#191919;
+border-left:4px solid #e00000;
+padding:15px;
+margin:12px 0;
+border-radius:5px;
+}
+
+.news-item h3{
+color:#ff3333;
+margin-top:0;
+}
+
+.player{
+background:#191919;
+border:1px solid #480000;
+padding:13px;
+margin:10px 0;
+border-radius:7px;
+}
+
+.player strong{color:#ff3030}
+
+footer{
+text-align:center;
+background:#100000;
+border-top:2px solid #850000;
+padding:22px;
+color:#777;
+margin-top:30px;
+}
+
+@media(max-width:600px){
+header h1{font-size:23px}
+nav a{
+display:inline-block;
+margin:7px;
+font-size:13px;
+}
+.section{padding:12px}
+th,td{
+padding:10px 4px;
+font-size:12px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Roblox Hockey League</h1>
+<p>Официальная хоккейная лига Roblox</p>
+</header>
+
+<nav>
+<a href="#match">Матчи</a>
+<a href="#table">Таблица</a>
+<a href="#news">Новости</a>
+<a href="#team">Состав</a>
+</nav>
+
+<div class="container">
+
+<section class="section" id="match">
+<h2>Ожидаемые матчи</h2>
+
+<div class="match">
+<h3>Локомотив — Шанхай Дрэгонс</h3>
+<p>Дата: 4 декабря 2026</p>
+<p>Время: 15:00</p>
+<span class="status">Ожидается</span>
+</div>
+
+<div class="match">
+<h3>Roblox — Нефтехимик</h3>
+<p>Дата: 4 декабря 2026</p>
+<p>Время: 19:00</p>
+<span class="status">Ожидается</span>
+</div>
+
+<div class="match">
+<h3>Сибирь — Спартак</h3>
+<p>Дата: 4 декабря 2026</p>
+<p>Время: 22:30</p>
+<span class="status">Ожидается</span>
+</div>
+</section>
+
+<section class="section" id="table">
+<h2>Турнирная таблица</h2>
+
+<table>
+<thead>
+<tr>
+<th>Место</th>
+<th>Команда</th>
+<th>И</th>
+<th>Очки</th>
+</tr>
+</thead>
+<tbody id="standings"></tbody>
+</table>
+</section>
+
+<section class="section" id="news">
+<h2>Последние новости</h2>
+
+<div class="news-item">
+<h3>Салават Юлаев побеждает Барыс!</h3>
+<p>Матч завершился со счётом 4:2 в пользу Салавата Юлаева.</p>
+<span class="status">Матч завершён</span>
+</div>
+
+<div class="news-item">
+<h3>Турнир продолжается</h3>
+<p>Следите за результатами матчей и изменениями турнирной таблицы Roblox Hockey League.</p>
+</div>
+</section>
+
+<section class="section" id="team">
+<h2>Состав команды Roblox</h2>
+
+<div class="player"><strong>Фёдор Кораблин</strong> — №77</div>
+<div class="player"><strong>Максим Филатов</strong> — №74</div>
+<div class="player"><strong>Ельшин Давид</strong> — №26</div>
+<div class="player"><strong>Перышкин Артём</strong> — №23 — Вратарь</div>
+<div class="player"><strong>Сергей Мельниченко</strong> — №23 — Защитник</div>
+<div class="player"><strong>Платон Носков</strong> — №19 — Защитник</div>
+</section>
+
+</div>
+
+<footer>
+Roblox Hockey League © 2026
+</footer>
+
+<script>
+const teams = [
+{name:"Авангард",played:0,points:0},
+{name:"Ак Барс",played:0,points:0},
+{name:"Амур",played:0,points:0},
+{name:"Автомобилист",played:0,points:0},
+{name:"Адмирал",played:0,points:0},
+{name:"Барыс",played:1,points:1},
+{name:"Витязь",played:0,points:0},
+{name:"Динамо Минск",played:0,points:0},
+{name:"Динамо Москва",played:0,points:0},
+{name:"Динамо Москва 2",played:0,points:0},
+{name:"Лада",played:0,points:0},
+{name:"Локомотив",played:0,points:0},
+{name:"Металлург",played:0,points:0},
+{name:"Нефтехимик",played:0,points:0},
+{name:"Салават Юлаев",played:1,points:2},
+{name:"Северсталь",played:0,points:0},
+{name:"Сибирь",played:0,points:0},
+{name:"СКА",played:0,points:0},
+{name:"Спартак",played:0,points:0},
+{name:"Торпедо",played:0,points:0},
+{name:"Трактор",played:0,points:0},
+{name:"ЦСКА",played:0,points:0},
+{name:"Шанхай Дрэгонс",played:0,points:0}
+];
+
+teams.sort((a,b)=>b.points-a.points);
+
+const table=document.getElementById("standings");
+
+teams.forEach((team,index)=>{
+const row=document.createElement("tr");
+
+row.innerHTML=`
+<td class="${index<2?'first':''}">${index+1}</td>
+<td>${team.name}</td>
+<td>${team.played}</td>
+<td class="points">${team.points}</td>
+`;
+
+table.appendChild(row);
+});
+</script>
+
+</body>
+</html>
