@@ -8,7 +8,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}
-header{background:linear-gradient(120deg,#170000,#450000,#080808);text-align:center;padding:28px 15px;border-bottom:3px solid #e00000}
+header{background:linear-gradient(120deg,#170000,#520000,#080808);text-align:center;padding:28px 15px;border-bottom:3px solid #e00000}
 .logo{font-size:44px;font-weight:900;color:#ff2929;letter-spacing:5px}
 .subtitle{letter-spacing:3px;color:#ddd;font-size:12px}
 nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:13px;background:#111;position:sticky;top:0;z-index:5}
@@ -17,6 +17,7 @@ nav a:hover{background:#bd0000}
 .container{width:94%;max-width:1150px;margin:auto}
 section{padding:25px 0}
 h2{color:#ff3333;border-left:5px solid #e00000;padding-left:12px}
+h3{color:#ff5555}
 .hero,.panel,.match-card,.news-card,.team-card,.video-frame{background:#151515;border:1px solid #3c3c3c;border-radius:10px;padding:17px;margin:12px 0}
 .hero{text-align:center;background:linear-gradient(135deg,#350000,#111,#080808);padding:35px 15px}
 .hero h1{font-size:32px}
@@ -34,12 +35,23 @@ tr:nth-child(odd){background:#0b0b0b}
 .player{background:#252525;padding:10px;border-radius:6px;margin:7px 0}
 .muted{color:#999;font-size:13px}
 input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;background:#080808;border:1px solid #555;border-radius:6px;color:white}
-button{background:#c90000;color:white;border:0;padding:12px 18px;border-radius:6px;font-weight:bold;cursor:pointer}
+textarea{min-height:80px}
+button{background:#c90000;color:white;border:0;padding:11px 15px;border-radius:6px;font-weight:bold;cursor:pointer;margin:3px}
 button:hover{background:#f22}
+button.gray{background:#444}
+button.danger{background:#701010}
+button.small{padding:7px 10px;font-size:12px}
 .hidden{display:none!important}
 .admin-box{border-color:#9c0000}
+.admin-section{border-top:1px solid #444;margin-top:22px;padding-top:12px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.form-grid label{font-size:12px;color:#bbb}
+.item-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.badge{display:inline-block;background:#570000;padding:5px 9px;border-radius:5px;font-size:12px}
 footer{text-align:center;background:#111;padding:25px;margin-top:30px;border-top:2px solid #a00000;color:#aaa}
+hr{border:0;border-top:1px solid #444;margin:20px 0}
 a{color:#ff6666}
+.notice{background:#241414;border:1px solid #722;padding:12px;border-radius:7px;color:#ffbaba;font-size:13px}
 </style>
 </head>
 <body>
@@ -70,39 +82,25 @@ a{color:#ff6666}
 </div>
 <div class="panel">
 <h2>🔥 Последний результат</h2>
-<h3>Шанхай — Локомотив</h3>
-<div class="score">8 : 1</div>
-<p>Победа Шанхая!</p>
+<div id="latestMatch">Загрузка...</div>
 </div>
 </section>
 
 <section id="matches">
 <h2>🏒 Матчи RHL</h2>
-<div class="match-card">
-<h3>Шанхай — Локомотив</h3>
-<div class="score">8 : 1</div>
-<p>Матч завершён. Победа Шанхая!</p>
-</div>
-<div class="match-card">
-<h3>Roblox — Нефтехимик</h3>
-<div class="score">— : —</div>
-<p>Матч ожидается</p>
-</div>
-<div class="match-card">
-<h3>Спартак — Сибирь</h3>
-<div class="score">— : —</div>
-<p>Матч ожидается</p>
-</div>
+<div id="matchesList"></div>
 </section>
 
 <section id="standings">
 <h2>🏆 Турнирная таблица RHL</h2>
-<p class="muted">23 команды • Турнирная таблица лиги</p>
+<p class="muted" id="teamCount"></p>
 <div class="table-wrap">
 <table>
-<thead><tr>
-<th>Место</th><th>Команда</th><th>И</th><th>В</th><th>П</th><th>Шайбы</th><th>Очки</th>
-</tr></thead>
+<thead>
+<tr>
+<th>Место</th><th>Команда</th><th>И</th><th>В</th><th>П</th><th>ЗШ</th><th>ПШ</th><th>Очки</th>
+</tr>
+</thead>
 <tbody id="standingsBody"></tbody>
 </table>
 </div>
@@ -126,7 +124,8 @@ a{color:#ff6666}
 </section>
 
 <section id="admin">
-<h2>🔐 Панель управления</h2>
+<h2>🔐 Панель управления RHL</h2>
+
 <div class="panel admin-box" id="loginBox">
 <h3>Вход администратора</h3>
 <input id="adminLogin" placeholder="Логин">
@@ -136,31 +135,119 @@ a{color:#ff6666}
 </div>
 
 <div class="panel admin-box hidden" id="adminPanel">
-<h3>✅ Управление RHL</h3>
-<button onclick="logout()">Выйти</button>
-<hr>
-<h3>📰 Добавить новость</h3>
-<input id="newsTitle" placeholder="Заголовок">
-<textarea id="newsText" placeholder="Текст новости"></textarea>
-<button onclick="addNews()">Опубликовать</button>
-<hr>
-<h3>🏒 Добавить игрока</h3>
-<select id="playerTeam"></select>
-<input id="playerName" placeholder="Имя и фамилия">
-<input id="playerNumber" placeholder="Номер">
-<input id="playerNickname" placeholder="Ник Roblox">
+<h3>⚙️ Центр управления лигой</h3>
+<p class="muted">Здесь можно управлять всеми основными разделами RHL.</p>
+<button onclick="logout()" class="gray">Выйти из панели</button>
+
+<!-- МАТЧИ -->
+<div class="admin-section">
+<h3>🏒 Управление матчами</h3>
+<h4 id="matchFormTitle">Добавить матч</h4>
+<input type="hidden" id="editMatchId">
+
+<div class="form-grid">
+<div><label>Первая команда</label><select id="matchHome"></select></div>
+<div><label>Вторая команда</label><select id="matchAway"></select></div>
+<div><label>Дата</label><input id="matchDate" type="date"></div>
+<div><label>Время</label><input id="matchTime" type="time"></div>
+<div><label>Голы первой команды</label><input id="matchHomeScore" type="number" min="0" placeholder="0"></div>
+<div><label>Голы второй команды</label><input id="matchAwayScore" type="number" min="0" placeholder="0"></div>
+<div><label>Статус матча</label>
+<select id="matchStatus">
+<option value="Ожидается">Ожидается</option>
+<option value="Идёт">Идёт</option>
+<option value="Завершён">Завершён</option>
+</select></div>
+</div>
+<button onclick="saveMatch()">Сохранить матч</button>
+<button class="gray" onclick="clearMatchForm()">Очистить форму</button>
+<div id="adminMatchesList"></div>
+</div>
+
+<!-- ТАБЛИЦА -->
+<div class="admin-section">
+<h3>🏆 Редактирование турнирной таблицы</h3>
+<p class="muted">Выбери команду и измени её статистику вручную.</p>
+<select id="editStandingTeam"></select>
+<div class="form-grid">
+<div><label>Количество игр</label><input id="stPlayed" type="number" min="0"></div>
+<div><label>Победы</label><input id="stWin" type="number" min="0"></div>
+<div><label>Поражения</label><input id="stLoss" type="number" min="0"></div>
+<div><label>Забитые шайбы</label><input id="stGoalsFor" type="number" min="0"></div>
+<div><label>Пропущенные шайбы</label><input id="stGoalsAgainst" type="number" min="0"></div>
+<div><label>Очки</label><input id="stPoints" type="number" min="0"></div>
+</div>
+<button onclick="loadStandingForm()">Загрузить статистику</button>
+<button onclick="saveStanding()">Сохранить таблицу</button>
+<div class="notice">Места рассчитываются автоматически по очкам. При равенстве очков учитывается разница шайб.</div>
+</div>
+
+<!-- КОМАНДЫ -->
+<div class="admin-section">
+<h3>🛡️ Управление командами</h3>
+<input type="hidden" id="editTeamOld">
+<input id="newTeamName" placeholder="Название новой команды или новое название">
+<button onclick="saveTeam()">Добавить команду / сохранить переименование</button>
+<p class="muted">Чтобы переименовать команду, сначала выбери её в списке ниже.</p>
+<select id="renameTeamSelect"></select>
+<button class="gray" onclick="prepareRename()">Выбрать для переименования</button>
+<div id="adminTeamsList"></div>
+</div>
+
+<!-- ИГРОКИ -->
+<div class="admin-section">
+<h3>👤 Управление составами</h3>
+<h4 id="playerFormTitle">Добавить игрока</h4>
+<input type="hidden" id="editPlayerIndex">
+<label>Команда</label><select id="playerTeam" onchange="renderAdminPlayers()"></select>
+<div class="form-grid">
+<div><label>Имя и фамилия</label><input id="playerName" placeholder="Имя игрока"></div>
+<div><label>Номер</label><input id="playerNumber" type="number" placeholder="Номер"></div>
+<div><label>Ник Roblox</label><input id="playerNickname" placeholder="Roblox ник"></div>
+<div><label>Позиция</label>
 <select id="playerPosition">
 <option>Нападающий</option>
 <option>Защитник</option>
 <option>Вратарь</option>
 <option>Защитник/нападающий</option>
-</select>
-<button onclick="addPlayer()">Добавить игрока</button>
-<hr>
-<h3>📺 Добавить видео</h3>
-<input id="videoTitle" placeholder="Название">
-<input id="videoUrl" placeholder="Ссылка на видео">
-<button onclick="addVideo()">Добавить видео</button>
+<option>Вратарь / защитник</option>
+</select></div>
+</div>
+<button onclick="savePlayer()">Сохранить игрока</button>
+<button class="gray" onclick="clearPlayerForm()">Очистить форму</button>
+<div id="adminPlayersList"></div>
+</div>
+
+<!-- НОВОСТИ -->
+<div class="admin-section">
+<h3>📰 Управление новостями</h3>
+<input type="hidden" id="editNewsIndex">
+<input id="newsTitle" placeholder="Заголовок новости">
+<textarea id="newsText" placeholder="Текст новости"></textarea>
+<button onclick="saveNews()">Опубликовать / сохранить</button>
+<button class="gray" onclick="clearNewsForm()">Очистить</button>
+<div id="adminNewsList"></div>
+</div>
+
+<!-- ВИДЕО -->
+<div class="admin-section">
+<h3>📺 Управление видео и трансляциями</h3>
+<input type="hidden" id="editVideoIndex">
+<input id="videoTitle" placeholder="Название видео">
+<input id="videoUrl" placeholder="Ссылка на видео или трансляцию">
+<button onclick="saveVideo()">Добавить / сохранить видео</button>
+<button class="gray" onclick="clearVideoForm()">Очистить</button>
+<div id="adminVideosList"></div>
+</div>
+
+<!-- ОБЩЕЕ -->
+<div class="admin-section">
+<h3>💾 Сохранение данных</h3>
+<button onclick="saveAll();alert('Изменения сохранены в этом браузере!')">Сохранить всё</button>
+<button class="gray" onclick="exportData()">Скачать резервную копию</button>
+<button class="danger" onclick="resetData()">Сбросить все данные сайта</button>
+<p class="muted">Резервная копия поможет сохранить данные при переносе сайта.</p>
+</div>
 </div>
 </section>
 </div>
@@ -171,7 +258,7 @@ a{color:#ff6666}
 </footer>
 
 <script>
-const teams=[
+const DEFAULT_TEAMS=[
 "Шанхай","Сибирь","Барыс","Локомотив","Авангард",
 "Автомобилист","Адмирал","Ак Барс","Амур","Динамо Москва",
 "Динамо Минск","Лада","Металлург Магнитогорск","Нефтехимик",
@@ -179,27 +266,7 @@ const teams=[
 "Торпедо","Трактор","ЦСКА","ROBLOX"
 ];
 
-const initialStandings=[
-{name:"Шанхай",played:1,win:1,loss:0,goals:"8–1",points:2},
-{name:"Салават Юлаев",played:0,win:0,loss:0,goals:"0–0",points:2},
-{name:"Сибирь",played:0,win:0,loss:0,goals:"0–0",points:0},
-{name:"Барыс",played:0,win:0,loss:0,goals:"0–0",points:0},
-{name:"Локомотив",played:1,win:0,loss:1,goals:"1–8",points:0}
-];
-
-let standings=JSON.parse(localStorage.getItem("rhlStandings"))||initialStandings;
-let rosters=JSON.parse(localStorage.getItem("rhlRosters"))||{};
-let news=JSON.parse(localStorage.getItem("rhlNews"))||[
-{title:"🔥 RHL начинает сезон!",text:"Следите за результатами матчей, таблицей и новостями команд."},
-{title:"🐉 Шанхай побеждает Локомотив",text:"Матч завершился со счётом 8:1."}
-];
-let videos=JSON.parse(localStorage.getItem("rhlVideos"))||[];
-
-const oldRoster=rosters["TEAM ROBLOX"]||[];
-rosters["ROBLOX"]=rosters["ROBLOX"]||oldRoster;
-delete rosters["TEAM ROBLOX"];
-
-rosters["ROBLOX"]=rosters["ROBLOX"].length?rosters["ROBLOX"]:[
+const DEFAULT_ROSTER=[
 {number:"77",name:"Фёдор Кораблин",nickname:"MLONKI",position:"Нападающий"},
 {number:"74",name:"Максим Филатов",nickname:"twenqx",position:"Нападающий"},
 {number:"26",name:"Ельшин Давид",nickname:"sharkov",position:"Нападающий"},
@@ -208,59 +275,132 @@ rosters["ROBLOX"]=rosters["ROBLOX"].length?rosters["ROBLOX"]:[
 {number:"23",name:"Перышкин Артем",nickname:"poneehev",position:"Вратарь / защитник"}
 ];
 
+function read(key,fallback){
+try{
+const value=localStorage.getItem(key);
+return value?JSON.parse(value):fallback;
+}catch(e){return fallback;}
+}
+
+let teams=read("rhlTeams",DEFAULT_TEAMS);
+let standings=read("rhlStandings",[]);
+let rosters=read("rhlRosters",{});
+let matches=read("rhlMatches",null);
+let news=read("rhlNews",[
+{title:"🔥 RHL начинает сезон!",text:"Следите за результатами матчей, таблицей и новостями команд."},
+{title:"🐉 Шанхай побеждает Локомотив",text:"Матч завершился со счётом 8:1."}
+]);
+let videos=read("rhlVideos",[]);
+
+if(!Array.isArray(teams))teams=[...DEFAULT_TEAMS];
+if(!Array.isArray(standings))standings=[];
+if(!Array.isArray(matches))matches=[
+{id:1,home:"Шанхай",away:"Локомотив",date:"",time:"",homeScore:8,awayScore:1,status:"Завершён"},
+{id:2,home:"ROBLOX",away:"Нефтехимик",date:"",time:"",homeScore:"",awayScore:"",status:"Ожидается"},
+{id:3,home:"Спартак",away:"Сибирь",date:"",time:"",homeScore:"",awayScore:"",status:"Ожидается"}
+];
+
+rosters["ROBLOX"]=rosters["ROBLOX"]||rosters["TEAM ROBLOX"]||DEFAULT_ROSTER;
+delete rosters["TEAM ROBLOX"];
+
+standings=standings.map(t=>({...t,name:t.name==="TEAM ROBLOX"?"ROBLOX":t.name}));
+standings.forEach(t=>{
+if(t.name==="Шанхай" && t.points===undefined)t.points=2;
+});
 teams.forEach(team=>{
 if(!standings.some(t=>t.name===team)){
-standings.push({name:team,played:0,win:0,loss:0,goals:"0–0",points:0});
+standings.push({name:team,played:0,win:0,loss:0,goalsFor:0,goalsAgainst:0,points:0});
 }
 });
+standings=standings.map(t=>({
+name:t.name,
+played:Number(t.played)||0,
+win:Number(t.win)||0,
+loss:Number(t.loss)||0,
+goalsFor:Number(t.goalsFor??String(t.goals||"0-0").split(/[–-]/)[0])||0,
+goalsAgainst:Number(t.goalsAgainst??String(t.goals||"0-0").split(/[–-]/)[1])||0,
+points:Number(t.points)||0
+}));
 
-/* Исправленные очки и порядок */
+// Исправляем только начальные данные, не перезаписываем изменения администратора.
+if(!localStorage.getItem("rhlStandings")){
 standings.forEach(t=>{
-if(t.name==="Шанхай")t.points=2;
-if(t.name==="Салават Юлаев")t.points=2;
-if(t.name==="Сибирь")t.points=0;
-if(t.name==="Барыс")t.points=0;
-if(t.name==="Локомотив")t.points=0;
+if(t.name==="Шанхай"||t.name==="Салават Юлаев")t.points=2;
 });
+}
+
+function esc(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
 
 function saveAll(){
+localStorage.setItem("rhlTeams",JSON.stringify(teams));
 localStorage.setItem("rhlStandings",JSON.stringify(standings));
 localStorage.setItem("rhlRosters",JSON.stringify(rosters));
+localStorage.setItem("rhlMatches",JSON.stringify(matches));
 localStorage.setItem("rhlNews",JSON.stringify(news));
 localStorage.setItem("rhlVideos",JSON.stringify(videos));
 }
 
+function getStanding(name){
+let item=standings.find(t=>t.name===name);
+if(!item){
+item={name,played:0,win:0,loss:0,goalsFor:0,goalsAgainst:0,points:0};
+standings.push(item);
+}
+return item;
+}
+
 function renderStandings(){
-const order=["Шанхай","Салават Юлаев","Сибирь","Барыс","Локомотив"];
-const sorted=[...standings].sort((a,b)=>{
+let sorted=[...standings].sort((a,b)=>{
 if(b.points!==a.points)return b.points-a.points;
-const ai=order.indexOf(a.name),bi=order.indexOf(b.name);
-if(ai!==-1||bi!==-1)return (ai===-1?99:ai)-(bi===-1?99:bi);
+let diffB=b.goalsFor-b.goalsAgainst;
+let diffA=a.goalsFor-a.goalsAgainst;
+if(diffB!==diffA)return diffB-diffA;
 return a.name.localeCompare(b.name,"ru");
 });
 document.getElementById("standingsBody").innerHTML=sorted.map((t,i)=>`
 <tr>
 <td class="${i===0?"first":i===1?"second":""}">${i+1}</td>
-<td>${esc(t.name)}</td><td>${t.played}</td><td>${t.win}</td>
-<td>${t.loss}</td><td>${esc(t.goals)}</td><td><b>${t.points}</b></td>
+<td>${esc(t.name)}</td>
+<td>${t.played}</td><td>${t.win}</td><td>${t.loss}</td>
+<td>${t.goalsFor}</td><td>${t.goalsAgainst}</td><td><b>${t.points}</b></td>
 </tr>`).join("");
+document.getElementById("teamCount").textContent=teams.length+" команд • Турнирная таблица лиги";
 }
 
-function esc(v){
-return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderMatches(){
+document.getElementById("matchesList").innerHTML=matches.length?matches.map(m=>`
+<div class="match-card">
+<h3>${esc(m.home)} — ${esc(m.away)}</h3>
+<div class="score">${m.status==="Ожидается"?"— : —":esc(m.homeScore)+" : "+esc(m.awayScore)}</div>
+<p>${esc(m.status)}${m.date?" • "+esc(m.date):""}${m.time?" • "+esc(m.time):""}</p>
+</div>`).join(""):'<p class="muted">Матчей пока нет.</p>';
+
+let completed=matches.filter(m=>m.status==="Завершён");
+let latest=completed[completed.length-1];
+document.getElementById("latestMatch").innerHTML=latest?
+`<h3>${esc(latest.home)} — ${esc(latest.away)}</h3>
+<div class="score">${esc(latest.homeScore)} : ${esc(latest.awayScore)}</div>
+<p>Матч завершён</p>`:'<p>Завершённых матчей пока нет.</p>';
 }
 
-function setupTeams(){
-["teamSelect","playerTeam"].forEach(id=>{
-const s=document.getElementById(id);
+function refreshTeamSelects(){
+const ids=["teamSelect","playerTeam","matchHome","matchAway","editStandingTeam","renameTeamSelect"];
+ids.forEach(id=>{
+let s=document.getElementById(id);
+let old=s.value;
+s.innerHTML="";
 teams.forEach(t=>s.add(new Option(t,t)));
+if(teams.includes(old))s.value=old;
 });
-showRoster();
 }
 
 function showRoster(){
-const team=document.getElementById("teamSelect").value;
-const players=rosters[team]||[];
+let team=document.getElementById("teamSelect").value;
+let players=rosters[team]||[];
 document.getElementById("rosterPanel").innerHTML=
 `<h3>${esc(team)}</h3>`+
 (players.length?players.map(p=>`
@@ -270,22 +410,25 @@ document.getElementById("rosterPanel").innerHTML=
 }
 
 function renderNews(){
-document.getElementById("newsList").innerHTML=news.map(n=>`
-<div class="news-card"><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></div>`).join("");
+document.getElementById("newsList").innerHTML=news.length?news.map(n=>`
+<div class="news-card"><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></div>`).join(""):'<p>Новостей пока нет.</p>';
+}
+
+function safeUrl(value){
+try{
+let u=new URL(value);
+return ["https:","http:"].includes(u.protocol)?u.href:"#";
+}catch(e){return "#";}
 }
 
 function renderVideos(){
 document.getElementById("videoList").innerHTML=videos.length?videos.map(v=>`
 <div class="video-frame"><h3>${esc(v.title)}</h3>
-<a href="${safeUrl(v.url)}" target="_blank" rel="noopener">Открыть видео / трансляцию</a></div>`).join("")
+<a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener">Открыть видео / трансляцию</a></div>`).join("")
 :'<p class="muted">Видео и трансляции появятся здесь.</p>';
 }
 
-function safeUrl(value){
-try{let u=new URL(value);return ["https:","http:"].includes(u.protocol)?esc(u.href):"#";}
-catch(e){return "#";}
-}
-
+// АВТОРИЗАЦИЯ
 function login(){
 if(document.getElementById("adminLogin").value==="splixess0" &&
 document.getElementById("adminPassword").value==="repboyglasov"){
@@ -299,46 +442,312 @@ function showAdmin(){
 let ok=sessionStorage.getItem("rhlAdmin")==="yes";
 document.getElementById("loginBox").classList.toggle("hidden",ok);
 document.getElementById("adminPanel").classList.toggle("hidden",!ok);
+if(ok)renderAdmin();
 }
-function logout(){sessionStorage.removeItem("rhlAdmin");showAdmin();}
-function auth(){if(sessionStorage.getItem("rhlAdmin")!=="yes"){alert("Сначала войди в панель!");return false;}return true;}
+function logout(){
+sessionStorage.removeItem("rhlAdmin");
+showAdmin();
+}
+function auth(){
+if(sessionStorage.getItem("rhlAdmin")!=="yes"){
+alert("Сначала войди в панель!");
+return false;
+}
+return true;
+}
 
-function addNews(){
-if(!auth())return;
-let title=document.getElementById("newsTitle").value.trim();
-let text=document.getElementById("newsText").value.trim();
-if(!title||!text){alert("Заполни все поля.");return;}
-news.unshift({title,text});saveAll();renderNews();
-document.getElementById("newsTitle").value="";
-document.getElementById("newsText").value="";
+// АДМИН: ОБЩИЙ РЕНДЕР
+function renderAdmin(){
+refreshTeamSelects();
+renderAdminMatches();
+renderAdminTeams();
+renderAdminPlayers();
+renderAdminNews();
+renderAdminVideos();
+loadStandingForm();
 }
-function addPlayer(){
+
+// МАТЧИ
+function clearMatchForm(){
+document.getElementById("editMatchId").value="";
+document.getElementById("matchHomeScore").value="";
+document.getElementById("matchAwayScore").value="";
+document.getElementById("matchDate").value="";
+document.getElementById("matchTime").value="";
+document.getElementById("matchStatus").value="Ожидается";
+document.getElementById("matchFormTitle").textContent="Добавить матч";
+}
+function saveMatch(){
 if(!auth())return;
-let team=document.getElementById("playerTeam").value;
-let name=document.getElementById("playerName").value.trim();
-let number=document.getElementById("playerNumber").value.trim();
-let nickname=document.getElementById("playerNickname").value.trim();
-let position=document.getElementById("playerPosition").value;
-if(!name||!number||!nickname){alert("Заполни все поля игрока.");return;}
-if(!rosters[team])rosters[team]=[];
-rosters[team].push({name,number,nickname,position});
-saveAll();showRoster();
+let id=document.getElementById("editMatchId").value;
+let home=document.getElementById("matchHome").value;
+let away=document.getElementById("matchAway").value;
+let status=document.getElementById("matchStatus").value;
+let hs=document.getElementById("matchHomeScore").value;
+let as=document.getElementById("matchAwayScore").value;
+if(!home||!away||home===away){alert("Выбери две разные команды.");return;}
+if(status==="Завершён"&&(hs===""||as==="")){alert("Для завершённого матча введи счёт.");return;}
+let obj={
+id:id?Number(id):Date.now(),
+home,away,
+date:document.getElementById("matchDate").value,
+time:document.getElementById("matchTime").value,
+homeScore:hs===""?"":Number(hs),
+awayScore:as===""?"":Number(as),
+status
+};
+if(id){
+let i=matches.findIndex(m=>m.id===Number(id));
+if(i>=0)matches[i]=obj;
+}else matches.push(obj);
+saveAll();
+clearMatchForm();
+renderMatches();
+renderAdminMatches();
+}
+function editMatch(id){
+let m=matches.find(x=>x.id===id);
+if(!m)return;
+document.getElementById("editMatchId").value=m.id;
+document.getElementById("matchHome").value=m.home;
+document.getElementById("matchAway").value=m.away;
+document.getElementById("matchDate").value=m.date||"";
+document.getElementById("matchTime").value=m.time||"";
+document.getElementById("matchHomeScore").value=m.homeScore;
+document.getElementById("matchAwayScore").value=m.awayScore;
+document.getElementById("matchStatus").value=m.status;
+document.getElementById("matchFormTitle").textContent="Редактировать матч";
+document.getElementById("admin").scrollIntoView();
+}
+function deleteMatch(id){
+if(!auth()||!confirm("Удалить этот матч?"))return;
+matches=matches.filter(m=>m.id!==id);
+saveAll();renderMatches();renderAdminMatches();
+}
+function renderAdminMatches(){
+document.getElementById("adminMatchesList").innerHTML=matches.map(m=>`
+<div class="player">
+<b>${esc(m.home)} — ${esc(m.away)}</b>
+<p>${esc(m.status)} • ${m.status==="Завершён"?esc(m.homeScore)+" : "+esc(m.awayScore):"Без счёта"}</p>
+<div class="item-actions">
+<button class="small" onclick="editMatch(${m.id})">Изменить</button>
+<button class="small danger" onclick="deleteMatch(${m.id})">Удалить</button>
+</div></div>`).join("")||'<p class="muted">Матчей нет.</p>';
+}
+
+// ТАБЛИЦА
+function loadStandingForm(){
+let name=document.getElementById("editStandingTeam").value||teams[0];
+let t=getStanding(name);
+document.getElementById("stPlayed").value=t.played;
+document.getElementById("stWin").value=t.win;
+document.getElementById("stLoss").value=t.loss;
+document.getElementById("stGoalsFor").value=t.goalsFor;
+document.getElementById("stGoalsAgainst").value=t.goalsAgainst;
+document.getElementById("stPoints").value=t.points;
+}
+function saveStanding(){
+if(!auth())return;
+let name=document.getElementById("editStandingTeam").value;
+let t=getStanding(name);
+t.played=Math.max(0,Number(document.getElementById("stPlayed").value)||0);
+t.win=Math.max(0,Number(document.getElementById("stWin").value)||0);
+t.loss=Math.max(0,Number(document.getElementById("stLoss").value)||0);
+t.goalsFor=Math.max(0,Number(document.getElementById("stGoalsFor").value)||0);
+t.goalsAgainst=Math.max(0,Number(document.getElementById("stGoalsAgainst").value)||0);
+t.points=Math.max(0,Number(document.getElementById("stPoints").value)||0);
+saveAll();renderStandings();alert("Статистика команды сохранена!");
+}
+
+// КОМАНДЫ
+function prepareRename(){
+let name=document.getElementById("renameTeamSelect").value;
+document.getElementById("editTeamOld").value=name;
+document.getElementById("newTeamName").value=name;
+document.getElementById("newTeamName").focus();
+}
+function saveTeam(){
+if(!auth())return;
+let name=document.getElementById("newTeamName").value.trim();
+let old=document.getElementById("editTeamOld").value;
+if(!name){alert("Введи название команды.");return;}
+if(old){
+if(teams.includes(name)&&name!==old){alert("Такая команда уже есть.");return;}
+teams=teams.map(t=>t===old?name:t);
+let s=getStanding(old);s.name=name;
+if(rosters[old]){rosters[name]=rosters[old];delete rosters[old];}
+matches.forEach(m=>{if(m.home===old)m.home=name;if(m.away===old)m.away=name;});
+document.getElementById("editTeamOld").value="";
+}else{
+if(teams.includes(name)){alert("Эта команда уже есть.");return;}
+teams.push(name);
+standings.push({name,played:0,win:0,loss:0,goalsFor:0,goalsAgainst:0,points:0});
+}
+document.getElementById("newTeamName").value="";
+saveAll();refreshTeamSelects();renderAdmin();renderStandings();renderMatches();showRoster();
+}
+function deleteTeam(name){
+if(!auth())return;
+if(!confirm("Удалить команду "+name+"? Матчи с ней также останутся в истории."))return;
+teams=teams.filter(t=>t!==name);
+standings=standings.filter(t=>t.name!==name);
+delete rosters[name];
+saveAll();refreshTeamSelects();renderAdmin();renderStandings();showRoster();
+}
+function renderAdminTeams(){
+document.getElementById("adminTeamsList").innerHTML=teams.map(t=>`
+<div class="player"><b>${esc(t)}</b>
+<div class="item-actions">
+<button class="small" onclick="document.getElementById('renameTeamSelect').value=${JSON.stringify(t)};prepareRename()">Переименовать</button>
+<button class="small danger" onclick="deleteTeam(${JSON.stringify(t)})">Удалить</button>
+</div></div>`).join("");
+}
+
+// ИГРОКИ
+function clearPlayerForm(){
+document.getElementById("editPlayerIndex").value="";
 document.getElementById("playerName").value="";
 document.getElementById("playerNumber").value="";
 document.getElementById("playerNickname").value="";
+document.getElementById("playerFormTitle").textContent="Добавить игрока";
 }
-function addVideo(){
+function savePlayer(){
+if(!auth())return;
+let team=document.getElementById("playerTeam").value;
+let player={
+name:document.getElementById("playerName").value.trim(),
+number:document.getElementById("playerNumber").value.trim(),
+nickname:document.getElementById("playerNickname").value.trim(),
+position:document.getElementById("playerPosition").value
+};
+if(!player.name||!player.number||!player.nickname){alert("Заполни все поля игрока.");return;}
+if(!rosters[team])rosters[team]=[];
+let index=document.getElementById("editPlayerIndex").value;
+if(index!=="")rosters[team][Number(index)]=player;
+else rosters[team].push(player);
+saveAll();clearPlayerForm();showRoster();renderAdminPlayers();
+}
+function editPlayer(index){
+let team=document.getElementById("playerTeam").value;
+let p=rosters[team][index];
+document.getElementById("editPlayerIndex").value=index;
+document.getElementById("playerName").value=p.name;
+document.getElementById("playerNumber").value=p.number;
+document.getElementById("playerNickname").value=p.nickname;
+document.getElementById("playerPosition").value=p.position;
+document.getElementById("playerFormTitle").textContent="Редактировать игрока";
+}
+function deletePlayer(index){
+if(!auth())return;
+let team=document.getElementById("playerTeam").value;
+if(!confirm("Удалить игрока?"))return;
+rosters[team].splice(index,1);
+saveAll();showRoster();renderAdminPlayers();
+}
+function renderAdminPlayers(){
+let team=document.getElementById("playerTeam").value;
+let list=rosters[team]||[];
+document.getElementById("adminPlayersList").innerHTML=list.map((p,i)=>`
+<div class="player"><b>#${esc(p.number)} ${esc(p.name)}</b>
+<p class="muted">${esc(p.nickname)} • ${esc(p.position)}</p>
+<div class="item-actions">
+<button class="small" onclick="editPlayer(${i})">Изменить</button>
+<button class="small danger" onclick="deletePlayer(${i})">Удалить</button>
+</div></div>`).join("")||'<p class="muted">В этой команде пока нет игроков.</p>';
+}
+
+// НОВОСТИ
+function clearNewsForm(){
+document.getElementById("editNewsIndex").value="";
+document.getElementById("newsTitle").value="";
+document.getElementById("newsText").value="";
+}
+function saveNews(){
+if(!auth())return;
+let title=document.getElementById("newsTitle").value.trim();
+let text=document.getElementById("newsText").value.trim();
+if(!title||!text){alert("Заполни заголовок и текст.");return;}
+let index=document.getElementById("editNewsIndex").value;
+let item={title,text};
+if(index!=="")news[Number(index)]=item;
+else news.unshift(item);
+saveAll();clearNewsForm();renderNews();renderAdminNews();
+}
+function editNews(i){
+document.getElementById("editNewsIndex").value=i;
+document.getElementById("newsTitle").value=news[i].title;
+document.getElementById("newsText").value=news[i].text;
+}
+function deleteNews(i){
+if(!auth()||!confirm("Удалить новость?"))return;
+news.splice(i,1);saveAll();renderNews();renderAdminNews();
+}
+function renderAdminNews(){
+document.getElementById("adminNewsList").innerHTML=news.map((n,i)=>`
+<div class="player"><b>${esc(n.title)}</b>
+<div class="item-actions">
+<button class="small" onclick="editNews(${i})">Изменить</button>
+<button class="small danger" onclick="deleteNews(${i})">Удалить</button>
+</div></div>`).join("");
+}
+
+// ВИДЕО
+function clearVideoForm(){
+document.getElementById("editVideoIndex").value="";
+document.getElementById("videoTitle").value="";
+document.getElementById("videoUrl").value="";
+}
+function saveVideo(){
 if(!auth())return;
 let title=document.getElementById("videoTitle").value.trim();
 let url=document.getElementById("videoUrl").value.trim();
 if(!title||safeUrl(url)==="#"){alert("Введи название и правильную ссылку.");return;}
-videos.unshift({title,url});saveAll();renderVideos();
-document.getElementById("videoTitle").value="";
-document.getElementById("videoUrl").value="";
+let index=document.getElementById("editVideoIndex").value;
+let item={title,url};
+if(index!=="")videos[Number(index)]=item;
+else videos.unshift(item);
+saveAll();clearVideoForm();renderVideos();renderAdminVideos();
+}
+function editVideo(i){
+document.getElementById("editVideoIndex").value=i;
+document.getElementById("videoTitle").value=videos[i].title;
+document.getElementById("videoUrl").value=videos[i].url;
+}
+function deleteVideo(i){
+if(!auth()||!confirm("Удалить видео?"))return;
+videos.splice(i,1);saveAll();renderVideos();renderAdminVideos();
+}
+function renderAdminVideos(){
+document.getElementById("adminVideosList").innerHTML=videos.map((v,i)=>`
+<div class="player"><b>${esc(v.title)}</b>
+<div class="item-actions">
+<button class="small" onclick="editVideo(${i})">Изменить</button>
+<button class="small danger" onclick="deleteVideo(${i})">Удалить</button>
+</div></div>`).join("");
 }
 
+// РЕЗЕРВНАЯ КОПИЯ
+function exportData(){
+if(!auth())return;
+saveAll();
+let data={teams,standings,rosters,matches,news,videos};
+let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+let url=URL.createObjectURL(blob);
+let a=document.createElement("a");
+a.href=url;a.download="RHL-backup.json";a.click();
+URL.revokeObjectURL(url);
+}
+function resetData(){
+if(!auth()||!confirm("ВНИМАНИЕ! Сбросить все данные сайта?"))return;
+["rhlTeams","rhlStandings","rhlRosters","rhlMatches","rhlNews","rhlVideos"].forEach(k=>localStorage.removeItem(k));
+location.reload();
+}
+
+// ЗАПУСК
+refreshTeamSelects();
 renderStandings();
-setupTeams();
+renderMatches();
+showRoster();
 renderNews();
 renderVideos();
 showAdmin();
