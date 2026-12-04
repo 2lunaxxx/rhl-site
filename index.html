@@ -1,117 +1,5 @@
 
 
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Roblox Hockey League</title>
-
-<style>
-*{box-sizing:border-box}
-
-body{
-margin:0;
-background:#080808;
-color:#eee;
-font-family:Arial,sans-serif;
-}
-
-header{
-background:linear-gradient(120deg,#180000,#850000,#160000);
-padding:28px 15px;
-text-align:center;
-border-bottom:3px solid #e00000;
-}
-
-header h1{
-margin:0;
-color:#ff2020;
-font-size:30px;
-text-transform:uppercase;
-letter-spacing:2px;
-}
-
-header p{color:#aaa}
-
-nav{
-background:#111;
-padding:14px;
-text-align:center;
-border-bottom:1px solid #650000;
-}
-
-nav a{
-color:#ff3030;
-text-decoration:none;
-margin:0 12px;
-font-weight:bold;
-}
-
-.container{
-width:92%;
-max-width:1100px;
-margin:25px auto;
-}
-
-.section{
-background:#111;
-border:1px solid #520000;
-border-radius:12px;
-padding:20px;
-margin-bottom:24px;
-box-shadow:0 0 15px #280000;
-}
-
-h2{
-color:#ff2929;
-border-bottom:2px solid #8b0000;
-padding-bottom:10px;
-}
-
-.match{
-text-align:center;
-background:linear-gradient(120deg,#170000,#350000,#100000);
-padding:25px;
-border-radius:10px;
-margin-bottom:15px;
-}
-
-.match h3{
-font-size:23px;
-margin:10px;
-color:#fff;
-}
-
-.status{
-display:inline-block;
-background:#460000;
-color:#ff5555;
-padding:8px 18px;
-border-radius:20px;
-font-weight:bold;
-}
-
-table{
-width:100%;
-border-collapse:collapse;
-margin-top:15px;
-}
-
-th{
-background:#650000;
-color:#fff;
-padding:13px 8px;
-}
-
-td{
-padding:13px 8px;
-text-align:center;
-border-bottom:1px solid #333;
-}
-
-tr:nth-child(even){background:#191919}
-tr:nth-child(odd){background:#101010}
 
 .first{
 color:#ff3333;
@@ -247,13 +135,73 @@ font-size:12px;
 <section class="section" id="team">
 <h2>Состав команды Roblox</h2>
 
-<div class="player"><strong>Фёдор Кораблин</strong> — №77</div>
-<div class="player"><strong>Максим Филатов</strong> — №74</div>
-<div class="player"><strong>Ельшин Давид</strong> — №26</div>
-<div class="player"><strong>Перышкин Артём</strong> — №23 — Вратарь</div>
-<div class="player"><strong>Сергей Мельниченко</strong> — №23 — Защитник</div>
-<div class="player"><strong>Платон Носков</strong> — №19 — Защитник</div>
-</section>
+
+.players {
+  background: #050505;
+  color: #fff;
+  padding: 35px 15px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.players h2 {
+  color: #ff2020;
+  font-size: 30px;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px red;
+}
+
+.players-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.player {
+  background: linear-gradient(145deg,#191919,#080808);
+  border: 2px solid #d00000;
+  border-radius: 12px;
+  padding: 20px 10px;
+  box-shadow: 0 0 12px #400000;
+  transition: .3s;
+}
+
+.player:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 0 22px #ff0000;
+  border-color: #ff3333;
+}
+
+.player-photo {
+  background: #111;
+  border: 2px solid #a00000;
+  border-radius: 10px;
+  height: 110px;
+  display: grid;
+  place-items: center;
+  font-size: 55px;
+}
+
+.player h3 {
+  color: white;
+}
+
+.player p {
+  color: #ff3030;
+  font-weight: bold;
+}
+
+.player span {
+  display: inline-block;
+  background: #b00000;
+  color: white;
+  padding: 7px 15px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
 
 </div>
 
