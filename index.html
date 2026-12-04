@@ -359,10 +359,12 @@ footer{
  <p>© 2026 RHL ROBLOX</p>
 </footer>
 
+
 <script>
 const teams = [
  "Салават Юлаев",
  "Барыс",
+ "Roblox",
  "Авангард",
  "Ак Барс",
  "Амур",
@@ -385,6 +387,45 @@ const teams = [
  "ЦСКА",
  "Шанхай Дрэгонс"
 ];
+
+const games = {
+ "Салават Юлаев": {played:1, points:2},
+ "Барыс": {played:1, points:0},
+ "Roblox": {played:0, points:0}
+};
+
+const standings = teams.map(team => ({
+ name:team,
+ played:games[team]?.played || 0,
+ points:games[team]?.points || 0
+}));
+
+standings.sort((a,b) =>
+ b.points-a.points || b.played-a.played
+);
+
+document.getElementById("standings").innerHTML =
+standings.map((team,index)=>`
+ <tr>
+  <td class="${index===0?'first':index===1?'second':''}">
+   ${index+1}
+  </td>
+  <td>${team.name}</td>
+  <td>${team.played}</td>
+  <td><b>${team.points}</b></td>
+ </tr>
+`).join("");
+
+document.getElementById("team-list").innerHTML =
+teams.map(team=>`
+ <div class="card team">
+  <div class="team-icon">🏒</div>
+  <h3>${team}</h3>
+  <p class="small">Участник хоккейной лиги</p>
+ </div>
+`).join("");
+</script>
+
 
 const games = {
  "Салават Юлаев": {played:1, points:2},
