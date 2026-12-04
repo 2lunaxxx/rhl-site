@@ -4,492 +4,345 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RHL ROBLOX | Хоккейная лига</title>
-
+<title>RHL | Roblox Hockey League</title>
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;
- background:#080808;
- color:white;
- font-family:Arial,sans-serif;
-}
-header{
- background:linear-gradient(120deg,#090909,#500000,#090909);
- padding:25px 15px;
- text-align:center;
- border-bottom:3px solid #e00000;
-}
-.logo{
- font-size:38px;
- font-weight:900;
- color:#ff2525;
- text-shadow:0 0 20px red;
-}
-header p{letter-spacing:4px;color:#ddd}
-
-nav{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:8px;
- background:#111;
- padding:13px;
- position:sticky;
- top:0;
- z-index:10;
- border-bottom:1px solid #a00000;
-}
-nav a{
- color:white;
- text-decoration:none;
- background:#250909;
- border:1px solid #8e0000;
- padding:10px 14px;
- border-radius:6px;
- font-size:13px;
-}
+body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#170000,#450000,#080808);text-align:center;padding:28px 15px;border-bottom:3px solid #e00000}
+.logo{font-size:44px;font-weight:900;color:#ff2929;letter-spacing:5px}
+.subtitle{letter-spacing:3px;color:#ddd;font-size:12px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:13px;background:#111;position:sticky;top:0;z-index:5}
+nav a{color:white;text-decoration:none;background:#242424;padding:10px 13px;border-radius:6px;font-size:13px}
 nav a:hover{background:#bd0000}
-
-.hero{
- min-height:300px;
- padding:75px 15px;
- text-align:center;
- background:
- radial-gradient(ellipse at center,#5a0000 0%,#1b0808 40%,#050505 85%);
- border-bottom:2px solid #850000;
-}
-.hero h1{
- font-size:42px;
- color:#ff3030;
- text-shadow:0 0 20px red;
-}
-.hero p{font-size:17px;color:#ddd}
-.section{
- max-width:1200px;
- margin:auto;
- padding:35px 15px;
-}
-.section-title{
- text-align:center;
- color:#ff2525;
- font-size:27px;
- margin-bottom:25px;
- text-transform:uppercase;
- text-shadow:0 0 10px #900;
-}
-.card{
- background:linear-gradient(145deg,#202020,#090909);
- border:1px solid #8e0000;
- border-radius:12px;
- padding:20px;
- box-shadow:0 0 12px #280000;
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:17px;
-}
-.player{text-align:center;transition:.3s}
-.player:hover{transform:translateY(-5px);box-shadow:0 0 20px red}
-.avatar{
- height:115px;
- display:grid;
- place-items:center;
- background:linear-gradient(135deg,#3b0000,#111);
- border:1px solid #c00000;
- border-radius:9px;
- font-size:52px;
-}
-.number{
- font-size:35px;
- font-weight:bold;
- color:#ff2929;
- margin-top:12px;
-}
-.player h3{margin:8px 0}
-.nickname{color:#ff5555;font-weight:bold}
-.position{
- display:inline-block;
- background:#a00000;
- padding:7px 13px;
- border-radius:5px;
- margin-top:12px;
- font-size:12px;
-}
-table{
- width:100%;
- border-collapse:collapse;
- background:#101010;
-}
-th{
- background:#a00000;
- color:white;
- padding:13px 8px;
-}
-td{
- padding:12px 8px;
- border-bottom:1px solid #333;
- text-align:center;
-}
-tr:nth-child(even){background:#191919}
-tr:hover{background:#351010}
-.first{color:#ffcf35;font-weight:bold}
-.second{color:#c9c9c9;font-weight:bold}
-.table-wrap{overflow-x:auto;border-radius:10px}
-.team{text-align:center}
-.team h3{color:#ff3030}
-.team-icon{font-size:38px}
-.match{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- flex-wrap:wrap;
- margin-bottom:13px;
-}
-.match strong{font-size:16px}
-.match-info{color:#aaa;font-size:13px;margin-top:8px}
-.status{
- color:#ff3333;
- font-weight:bold;
-}
-.news{
- border-left:4px solid red;
- margin-bottom:15px;
-}
-.news h3{color:#ff3333}
-.news p{line-height:1.6;color:#ddd}
-.score{
- font-size:24px;
- color:#ff2929;
- font-weight:bold;
-}
-footer{
- text-align:center;
- padding:30px 15px;
- background:#111;
- border-top:2px solid #a00000;
- color:#999;
-}
-.small{font-size:12px;color:#888}
-@media(max-width:600px){
- .logo{font-size:29px}
- .hero h1{font-size:30px}
- nav a{font-size:11px;padding:9px}
- .section-title{font-size:23px}
-}
+.container{width:94%;max-width:1150px;margin:auto}
+section{padding:25px 0}
+h2{color:#ff3333;border-left:5px solid #e00000;padding-left:12px}
+.hero,.panel,.match-card,.news-card,.team-card,.video-frame{background:#151515;border:1px solid #3c3c3c;border-radius:10px;padding:17px;margin:12px 0}
+.hero{text-align:center;background:linear-gradient(135deg,#350000,#111,#080808);padding:35px 15px}
+.hero h1{font-size:32px}
+.red,.score{color:#ff3030}
+.score{font-size:36px;font-weight:bold;margin:12px}
+.match-card{text-align:center}
+.table-wrap{overflow-x:auto}
+table{width:100%;min-width:650px;border-collapse:collapse}
+th,td{padding:12px 9px;border-bottom:1px solid #333;text-align:center}
+th{background:#480000}
+tr:nth-child(even){background:#151515}
+tr:nth-child(odd){background:#0b0b0b}
+.first{color:#ffca45;font-weight:bold}
+.second{color:#ddd;font-weight:bold}
+.player{background:#252525;padding:10px;border-radius:6px;margin:7px 0}
+.muted{color:#999;font-size:13px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 12px;background:#080808;border:1px solid #555;border-radius:6px;color:white}
+button{background:#c90000;color:white;border:0;padding:12px 18px;border-radius:6px;font-weight:bold;cursor:pointer}
+button:hover{background:#f22}
+.hidden{display:none!important}
+.admin-box{border-color:#9c0000}
+footer{text-align:center;background:#111;padding:25px;margin-top:30px;border-top:2px solid #a00000;color:#aaa}
+a{color:#ff6666}
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">🏒 RHL ROBLOX</div>
- <p>ROBLOX HOCKEY LEAGUE</p>
+<div class="logo">RHL</div>
+<div class="subtitle">ROBLOX HOCKEY LEAGUE</div>
+<p>Официальный сайт хоккейной лиги Roblox</p>
 </header>
 
 <nav>
- <a href="#home">Главная</a>
- <a href="#players">Игроки</a>
- <a href="#table">Таблица</a>
- <a href="#teams">Команды</a>
- <a href="#matches">Матчи</a>
- <a href="#news">Новости</a>
+<a href="#home">Главная</a>
+<a href="#matches">Матчи</a>
+<a href="#standings">Таблица</a>
+<a href="#teams">Команды</a>
+<a href="#news">Новости</a>
+<a href="#videos">Видео</a>
+<a href="#admin">Управление</a>
 </nav>
 
-<section class="hero" id="home">
- <h1>RHL ROBLOX</h1>
- <p>ОФИЦИАЛЬНЫЙ САЙТ ХОККЕЙНОЙ ЛИГИ</p>
- <p>🔥 ХОККЕЙ • КОМАНДЫ • МАТЧИ • ПОБЕДЫ 🔥</p>
+<div class="container">
+
+<section id="home">
+<div class="hero">
+<h1>🏒 <span class="red">RHL</span> — ХОККЕЙНАЯ ЛИГА</h1>
+<p>Клубы • Игроки • Матчи • Победы</p>
+<b>Добро пожаловать в Roblox Hockey League!</b>
+</div>
+<div class="panel">
+<h2>🔥 Последний результат</h2>
+<h3>Шанхай — Локомотив</h3>
+<div class="score">8 : 1</div>
+<p>Победа Шанхая!</p>
+</div>
 </section>
 
-<!-- ИГРОКИ -->
-
-<section class="section" id="players">
- <h2 class="section-title">🔴 Состав игроков</h2>
-
- <div class="grid">
-
-  <div class="card player">
-   <div class="avatar">🏒</div>
-   <div class="number">77</div>
-   <h3>Фёдор Кораблин</h3>
-   <div class="nickname">@MLONKI</div>
-   <div class="position">Нападающий</div>
-  </div>
-
-  <div class="card player">
-   <div class="avatar">🏒</div>
-   <div class="number">74</div>
-   <h3>Максим Филатов</h3>
-   <div class="nickname">@twenqx</div>
-   <div class="position">Нападающий</div>
-  </div>
-
-  <div class="card player">
-   <div class="avatar">🏒</div>
-   <div class="number">26</div>
-   <h3>Ельшин Давид</h3>
-   <div class="nickname">@sharkov</div>
-   <div class="position">Нападающий</div>
-  </div>
-
-  <div class="card player">
-   <div class="avatar">🏒</div>
-   <div class="number">19</div>
-   <h3>Носков Платон</h3>
-   <div class="nickname">@sigma_platik</div>
-   <div class="position">Защитник</div>
-  </div>
-
-  <div class="card player">
-   <div class="avatar">🏒</div>
-   <div class="number">28</div>
-   <h3>Сергей Мельниченко</h3>
-   <div class="nickname">@hdjsme8</div>
-   <div class="position">Защитник</div>
-  </div>
-
- </div>
+<section id="matches">
+<h2>🏒 Матчи RHL</h2>
+<div class="match-card">
+<h3>Шанхай — Локомотив</h3>
+<div class="score">8 : 1</div>
+<p>Матч завершён. Победа Шанхая!</p>
+</div>
+<div class="match-card">
+<h3>Roblox — Нефтехимик</h3>
+<div class="score">— : —</div>
+<p>Матч ожидается</p>
+</div>
+<div class="match-card">
+<h3>Спартак — Сибирь</h3>
+<div class="score">— : —</div>
+<p>Матч ожидается</p>
+</div>
 </section>
 
-<!-- ТУРНИРНАЯ ТАБЛИЦА -->
-
-<section class="section" id="table">
- <h2 class="section-title">🏆 Турнирная таблица</h2>
-
- <div class="table-wrap">
- <table>
-  <thead>
-   <tr>
-    <th>Место</th>
-    <th>Команда</th>
-    <th>И</th>
-    <th>Очки</th>
-   </tr>
-  </thead>
-  <tbody id="standings"></tbody>
- </table>
- </div>
- <p class="small">И — сыгранные матчи. Очки указаны по текущим результатам лиги.</p>
+<section id="standings">
+<h2>🏆 Турнирная таблица RHL</h2>
+<p class="muted">23 команды • Турнирная таблица лиги</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Место</th><th>Команда</th><th>И</th><th>В</th><th>П</th><th>Шайбы</th><th>Очки</th>
+</tr></thead>
+<tbody id="standingsBody"></tbody>
+</table>
+</div>
 </section>
 
-<!-- КОМАНДЫ -->
-
-<section class="section" id="teams">
- <h2 class="section-title">🏒 Команды лиги</h2>
-
- <div class="grid" id="team-list"></div>
+<section id="teams">
+<h2>🛡️ Команды и составы</h2>
+<p class="muted">Выбери клуб, чтобы посмотреть состав.</p>
+<select id="teamSelect" onchange="showRoster()"></select>
+<div class="panel" id="rosterPanel"></div>
 </section>
 
-<!-- МАТЧИ -->
-
-<section class="section" id="matches">
- <h2 class="section-title">📅 Расписание матчей</h2>
-
- <div class="card">
-  <div class="match">
-   <div>
-    <strong>Локомотив</strong> ⚔️ <strong>Шанхай Дрэгонс</strong>
-    <div class="match-info">4 декабря 2026 • 15:00 </div>
-   </div>
-   <div class="status">МАТЧ</div>
-  </div>
- </div>
-
- <div class="card" style="margin-top:13px">
-  <div class="match">
-   <div>
-    <strong>Roblox</strong> ⚔️ <strong>Нефтехимик</strong>
-    <div class="match-info">4 декабря 2026 • 19:00</div>
-   </div>
-   <div class="status">МАТЧ</div>
-  </div>
- </div>
-
- <div class="card" style="margin-top:13px">
-  <div class="match">
-   <div>
-    <strong>Сибирь</strong> ⚔️ <strong>Спартак</strong>
-    <div class="match-info">4 декабря 2026 • 22:30</div>
-   </div>
-   <div class="status">МАТЧ</div>
-  </div>
- </div>
+<section id="news">
+<h2>📰 Новости RHL</h2>
+<div id="newsList"></div>
 </section>
 
-<!-- НОВОСТИ -->
-
-<section class="section" id="news">
- <h2 class="section-title">📰 Новости лиги</h2>
-
- <div class="card news">
-  <h3>🔥 Салават Юлаев побеждает!</h3>
-  <p>
-   Матч между Салаватом Юлаевым и Барысом завершён.
-   Салават Юлаев одержал победу со счётом 4:2!
-  </p>
-  <div class="score">4 : 2</div>
-  <span class="status">МАТЧ ЗАВЕРШЁН</span>
- </div>
-
- <div class="card news">
-  <h3>🏆 Салават Юлаев возглавляет таблицу</h3>
-  <p>
-   После победы Салават Юлаев занимает первое место
-   с двумя очками. Барыс располагается на втором месте
-   с одним очком.
-  </p>
- </div>
-
- <div class="card news">
-  <h3>🔴 RHL ROBLOX</h3>
-  <p>
-   Следите за расписанием, результатами матчей,
-   турнирной таблицей и новостями нашей хоккейной лиги!
-  </p>
- </div>
+<section id="videos">
+<h2>📺 Видео и трансляции</h2>
+<div id="videoList"></div>
 </section>
+
+<section id="admin">
+<h2>🔐 Панель управления</h2>
+<div class="panel admin-box" id="loginBox">
+<h3>Вход администратора</h3>
+<input id="adminLogin" placeholder="Логин">
+<input id="adminPassword" type="password" placeholder="Пароль">
+<button onclick="login()">Войти</button>
+<p id="loginMessage" class="muted"></p>
+</div>
+
+<div class="panel admin-box hidden" id="adminPanel">
+<h3>✅ Управление RHL</h3>
+<button onclick="logout()">Выйти</button>
+<hr>
+<h3>📰 Добавить новость</h3>
+<input id="newsTitle" placeholder="Заголовок">
+<textarea id="newsText" placeholder="Текст новости"></textarea>
+<button onclick="addNews()">Опубликовать</button>
+<hr>
+<h3>🏒 Добавить игрока</h3>
+<select id="playerTeam"></select>
+<input id="playerName" placeholder="Имя и фамилия">
+<input id="playerNumber" placeholder="Номер">
+<input id="playerNickname" placeholder="Ник Roblox">
+<select id="playerPosition">
+<option>Нападающий</option>
+<option>Защитник</option>
+<option>Вратарь</option>
+<option>Защитник/нападающий</option>
+</select>
+<button onclick="addPlayer()">Добавить игрока</button>
+<hr>
+<h3>📺 Добавить видео</h3>
+<input id="videoTitle" placeholder="Название">
+<input id="videoUrl" placeholder="Ссылка на видео">
+<button onclick="addVideo()">Добавить видео</button>
+</div>
+</section>
+</div>
 
 <footer>
- <h3 style="color:#ff2929">🏒 RHL ROBLOX</h3>
- Официальный сайт хоккейной лиги Roblox
- <p>© 2026 RHL ROBLOX</p>
+<b>RHL — ROBLOX HOCKEY LEAGUE</b>
+<p>© 2026 RHL</p>
 </footer>
 
-
 <script>
-const teams = [
- "Салават Юлаев",
- "Барыс",
- "Roblox",
- "Авангард",
- "Ак Барс",
- "Амур",
- "Автомобилист",
- "Адмирал",
- "Витязь",
- "Динамо Минск",
- "Динамо Москва",
- "Динамо Москва 2",
- "Лада",
- "Локомотив",
- "Металлург",
- "Нефтехимик",
- "Северсталь",
- "Сибирь",
- "СКА",
- "Спартак",
- "Торпедо",
- "Трактор",
- "ЦСКА",
- "Шанхай Дрэгонс"
+const teams=[
+"Шанхай","Сибирь","Барыс","Локомотив","Авангард",
+"Автомобилист","Адмирал","Ак Барс","Амур","Динамо Москва",
+"Динамо Минск","Лада","Металлург Магнитогорск","Нефтехимик",
+"Салават Юлаев","Северсталь","СКА","Сочи","Спартак",
+"Торпедо","Трактор","ЦСКА","ROBLOX"
 ];
 
-const games = {
- "Салават Юлаев": {played:1, points:2},
- "Барыс": {played:1, points:0},
- "Roblox": {played:0, points:0}
-};
+const initialStandings=[
+{name:"Шанхай",played:1,win:1,loss:0,goals:"8–1",points:2},
+{name:"Салават Юлаев",played:0,win:0,loss:0,goals:"0–0",points:2},
+{name:"Сибирь",played:0,win:0,loss:0,goals:"0–0",points:0},
+{name:"Барыс",played:0,win:0,loss:0,goals:"0–0",points:0},
+{name:"Локомотив",played:1,win:0,loss:1,goals:"1–8",points:0}
+];
 
-const standings = teams.map(team => ({
- name:team,
- played:games[team]?.played || 0,
- points:games[team]?.points || 0
-}));
+let standings=JSON.parse(localStorage.getItem("rhlStandings"))||initialStandings;
+let rosters=JSON.parse(localStorage.getItem("rhlRosters"))||{};
+let news=JSON.parse(localStorage.getItem("rhlNews"))||[
+{title:"🔥 RHL начинает сезон!",text:"Следите за результатами матчей, таблицей и новостями команд."},
+{title:"🐉 Шанхай побеждает Локомотив",text:"Матч завершился со счётом 8:1."}
+];
+let videos=JSON.parse(localStorage.getItem("rhlVideos"))||[];
 
-standings.sort((a,b) =>
- b.points-a.points || b.played-a.played
-);
+const oldRoster=rosters["TEAM ROBLOX"]||[];
+rosters["ROBLOX"]=rosters["ROBLOX"]||oldRoster;
+delete rosters["TEAM ROBLOX"];
 
-document.getElementById("standings").innerHTML =
-standings.map((team,index)=>`
- <tr>
-  <td class="${index===0?'first':index===1?'second':''}">
-   ${index+1}
-  </td>
-  <td>${team.name}</td>
-  <td>${team.played}</td>
-  <td><b>${team.points}</b></td>
- </tr>
-`).join("");
+rosters["ROBLOX"]=rosters["ROBLOX"].length?rosters["ROBLOX"]:[
+{number:"77",name:"Фёдор Кораблин",nickname:"MLONKI",position:"Нападающий"},
+{number:"74",name:"Максим Филатов",nickname:"twenqx",position:"Нападающий"},
+{number:"26",name:"Ельшин Давид",nickname:"sharkov",position:"Нападающий"},
+{number:"19",name:"Носков Платон",nickname:"sigma_platik",position:"Защитник"},
+{number:"28",name:"Сергей Мельниченко",nickname:"hdjsme8",position:"Защитник"},
+{number:"23",name:"Перышкин Артем",nickname:"poneehev",position:"Вратарь / защитник"}
+];
 
-document.getElementById("team-list").innerHTML =
-teams.map(team=>`
- <div class="card team">
-  <div class="team-icon">🏒</div>
-  <h3>${team}</h3>
-  <p class="small">Участник хоккейной лиги</p>
- </div>
-`).join("");
-</script>
+teams.forEach(team=>{
+if(!standings.some(t=>t.name===team)){
+standings.push({name:team,played:0,win:0,loss:0,goals:"0–0",points:0});
+}
+});
 
+/* Исправленные очки и порядок */
+standings.forEach(t=>{
+if(t.name==="Шанхай")t.points=2;
+if(t.name==="Салават Юлаев")t.points=2;
+if(t.name==="Сибирь")t.points=0;
+if(t.name==="Барыс")t.points=0;
+if(t.name==="Локомотив")t.points=0;
+});
 
-const games = {
- "Салават Юлаев": {played:1, points:2},
- "Барыс": {played:1, points:1}
-};
+function saveAll(){
+localStorage.setItem("rhlStandings",JSON.stringify(standings));
+localStorage.setItem("rhlRosters",JSON.stringify(rosters));
+localStorage.setItem("rhlNews",JSON.stringify(news));
+localStorage.setItem("rhlVideos",JSON.stringify(videos));
+}
 
-const standings = teams.map(team => ({
- name:team,
- played:games[team]?.played || 0,
- points:games[team]?.points || 0
-}));
+function renderStandings(){
+const order=["Шанхай","Салават Юлаев","Сибирь","Барыс","Локомотив"];
+const sorted=[...standings].sort((a,b)=>{
+if(b.points!==a.points)return b.points-a.points;
+const ai=order.indexOf(a.name),bi=order.indexOf(b.name);
+if(ai!==-1||bi!==-1)return (ai===-1?99:ai)-(bi===-1?99:bi);
+return a.name.localeCompare(b.name,"ru");
+});
+document.getElementById("standingsBody").innerHTML=sorted.map((t,i)=>`
+<tr>
+<td class="${i===0?"first":i===1?"second":""}">${i+1}</td>
+<td>${esc(t.name)}</td><td>${t.played}</td><td>${t.win}</td>
+<td>${t.loss}</td><td>${esc(t.goals)}</td><td><b>${t.points}</b></td>
+</tr>`).join("");
+}
 
-standings.sort((a,b) =>
- b.points-a.points || b.played-a.played
-);
+function esc(v){
+return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 
-document.getElementById("standings").innerHTML =
-standings.map((team,index)=>`
- <tr>
-  <td class="${index===0?'first':index===1?'second':''}">
-   ${index+1}
-  </td>
-  <td>${team.name}</td>
-  <td>${team.played}</td>
-  <td><b>${team.points}</b></td>
- </tr>
-`).join("");
+function setupTeams(){
+["teamSelect","playerTeam"].forEach(id=>{
+const s=document.getElementById(id);
+teams.forEach(t=>s.add(new Option(t,t)));
+});
+showRoster();
+}
 
-document.getElementById("team-list").innerHTML =
-teams.concat(["Roblox"]).map(team=>`
- <div class="card team">
-  <div class="team-icon">🏒</div>
-  <h3>${team}</h3>
-  <p class="small">Участник хоккейной лиги</p>
- </div>
-`).join("");
-</script>
+function showRoster(){
+const team=document.getElementById("teamSelect").value;
+const players=rosters[team]||[];
+document.getElementById("rosterPanel").innerHTML=
+`<h3>${esc(team)}</h3>`+
+(players.length?players.map(p=>`
+<div class="player"><b>#${esc(p.number)} ${esc(p.name)}</b><br>
+<span class="muted">(${esc(p.nickname)}) — ${esc(p.position)}</span></div>`).join("")
+:'<p class="muted">Состав ожидается.</p>');
+}
 
-</body>
-<script>
-const ADMIN_LOGIN = "splixess0";
-const ADMIN_PASSWORD = "repboyglasov";
+function renderNews(){
+document.getElementById("newsList").innerHTML=news.map(n=>`
+<div class="news-card"><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></div>`).join("");
+}
+
+function renderVideos(){
+document.getElementById("videoList").innerHTML=videos.length?videos.map(v=>`
+<div class="video-frame"><h3>${esc(v.title)}</h3>
+<a href="${safeUrl(v.url)}" target="_blank" rel="noopener">Открыть видео / трансляцию</a></div>`).join("")
+:'<p class="muted">Видео и трансляции появятся здесь.</p>';
+}
+
+function safeUrl(value){
+try{let u=new URL(value);return ["https:","http:"].includes(u.protocol)?esc(u.href):"#";}
+catch(e){return "#";}
+}
 
 function login(){
-  const username = document.getElementById("adminLogin").value;
-  const password = document.getElementById("adminPass").value;
-
-  if(username === ADMIN_LOGIN &&
-     password === ADMIN_PASSWORD){
-
-    document.getElementById("adminPanel").style.display = "block";
-    alert("Добро пожаловать в управление RHL!");
-
-  } else {
-    alert("Неверный логин или пароль!");
-  }
+if(document.getElementById("adminLogin").value==="splixess0" &&
+document.getElementById("adminPassword").value==="repboyglasov"){
+sessionStorage.setItem("rhlAdmin","yes");
+showAdmin();
+}else{
+document.getElementById("loginMessage").textContent="Неверный логин или пароль!";
 }
+}
+function showAdmin(){
+let ok=sessionStorage.getItem("rhlAdmin")==="yes";
+document.getElementById("loginBox").classList.toggle("hidden",ok);
+document.getElementById("adminPanel").classList.toggle("hidden",!ok);
+}
+function logout(){sessionStorage.removeItem("rhlAdmin");showAdmin();}
+function auth(){if(sessionStorage.getItem("rhlAdmin")!=="yes"){alert("Сначала войди в панель!");return false;}return true;}
+
+function addNews(){
+if(!auth())return;
+let title=document.getElementById("newsTitle").value.trim();
+let text=document.getElementById("newsText").value.trim();
+if(!title||!text){alert("Заполни все поля.");return;}
+news.unshift({title,text});saveAll();renderNews();
+document.getElementById("newsTitle").value="";
+document.getElementById("newsText").value="";
+}
+function addPlayer(){
+if(!auth())return;
+let team=document.getElementById("playerTeam").value;
+let name=document.getElementById("playerName").value.trim();
+let number=document.getElementById("playerNumber").value.trim();
+let nickname=document.getElementById("playerNickname").value.trim();
+let position=document.getElementById("playerPosition").value;
+if(!name||!number||!nickname){alert("Заполни все поля игрока.");return;}
+if(!rosters[team])rosters[team]=[];
+rosters[team].push({name,number,nickname,position});
+saveAll();showRoster();
+document.getElementById("playerName").value="";
+document.getElementById("playerNumber").value="";
+document.getElementById("playerNickname").value="";
+}
+function addVideo(){
+if(!auth())return;
+let title=document.getElementById("videoTitle").value.trim();
+let url=document.getElementById("videoUrl").value.trim();
+if(!title||safeUrl(url)==="#"){alert("Введи название и правильную ссылку.");return;}
+videos.unshift({title,url});saveAll();renderVideos();
+document.getElementById("videoTitle").value="";
+document.getElementById("videoUrl").value="";
+}
+
+renderStandings();
+setupTeams();
+renderNews();
+renderVideos();
+showAdmin();
+saveAll();
 </script>
-
-<input id="adminLogin" placeholder="Логин администратора">
-
-<input id="adminPass" type="password"
-placeholder="Пароль администратора">
-
-<button onclick="login()">ВОЙТИ</button>
-
+</body>
 </html>
