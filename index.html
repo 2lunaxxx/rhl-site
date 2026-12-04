@@ -465,4 +465,24 @@ teams.concat(["Roblox"]).map(team=>`
 </script>
 
 </body>
+<script>
+const ADMIN_LOGIN = "splixess0";
+const ADMIN_PASSWORD = "repboyglasov";
+
+function login(){
+  const username = document.getElementById("adminLogin").value;
+  const password = document.getElementById("adminPass").value;
+
+  if(username === ADMIN_LOGIN &&
+     password === ADMIN_PASSWORD){
+
+    document.getElementById("adminPanel").style.display = "block";
+    alert("Добро пожаловать в управление RHL!");
+
+  } else {
+    alert("Неверный логин или пароль!");
+  }
+}
+</script>
+
 </html>
